@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Task</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background-color: #0d1117;
+      font-family: "Inter", sans-serif;
+    }
+  </style>
+
+</head>
+
+<body class="p-6 text-white">
+
+  <!-- Page Title -->
+
+  <h1 class="text-3xl font-bold mb-6">Add New Task</h1>
+
+  <!-- Form -->
+
+  <form id="taskForm" class="space-y-5 max-w-md mx-auto bg-[#1b1f27] p-6 rounded-lg shadow-lg">
+
+```
+<div>
+  <label class="block font-medium mb-1">Task Title</label>
+  <input type="text" id="title" class="w-full p-3 rounded bg-[#2b3240] focus:outline-none" required>
+</div>
+
+<div>
+  <label class="block font-medium mb-1">Description</label>
+  <textarea id="description" class="w-full p-3 rounded bg-[#2b3240] focus:outline-none"></textarea>
+</div>
+
+<div>
+  <label class="block font-medium mb-1">Due Date</label>
+  <input type="date" id="dueDate" class="w-full p-3 rounded bg-[#2b3240] focus:outline-none">
+</div>
+
+<button type="submit" class="w-full bg-primary p-3 rounded-lg font-bold">
+  Save Task
+</button>
+```
+
+  </form>
+
+  <!-- Save to Local Storage -->
+
+  <script>
+  document.getElementById("taskForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+   const task = {
+  id: Date.now(), // Unique ID
+  title: document.getElementById("title").value,
+  description: document.getElementById("description").value,
+  dueDate: document.getElementById("dueDate").value,
+};
+
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    tasks.push(task);
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+
+    window.location.href = "tasks.html";
+  });
+</script>
+
+</body>
+</html>

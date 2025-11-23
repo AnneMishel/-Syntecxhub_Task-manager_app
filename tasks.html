@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Tasks</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#135bec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+
+
+<div class="relative mx-auto flex h-screen max-w-md flex-col overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Top App Bar -->
+<header class="flex shrink-0 items-center justify-between p-4 pb-2">
+<button class="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full text-zinc-900 dark:text-white">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+<h1 class="flex-1 text-center text-lg font-bold tracking-[-0.015em] text-zinc-900 dark:text-white">My Tasks</h1>
+<div class="h-12 w-12">
+<!-- Placeholder for spacing -->
+</div>
+</header>
+<!-- Task List -->
+ 
+ 
+ 
+<div class="task-container flex flex-col gap-3 py-4"></div>
+<div class="flex flex-col gap-3 py-4">
+    
+
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- Empty State Example (commented out for demonstration) -->
+<!-- 
+            <div class="flex h-full flex-col items-center justify-center gap-6 p-4">
+                <div class="flex h-48 w-48 items-center justify-center rounded-full bg-primary/10">
+                    <span class="material-symbols-outlined text-8xl text-primary">task_alt</span>
+                </div>
+                <div class="flex max-w-[480px] flex-col items-center gap-2">
+                    <p class="text-center text-lg font-bold text-zinc-900 dark:text-white">You're all caught up!</p>
+                    <p class="max-w-[480px] text-center text-sm font-normal text-zinc-600 dark:text-zinc-400">All of your tasks are complete. Tap the '+' button below to add a new task.</p>
+                </div>
+            </div>
+            -->
+</main>
+<!-- Floating Action Button -->
+<div class="absolute bottom-6 right-6">
+<button class="flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-primary text-white shadow-lg">
+<div class="fixed bottom-6 right-6 z-50">
+
+  <button onclick="window.location.href='add-task.html'"
+    class="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg">
+    <span class="material-symbols-outlined text-3xl">add</span>
+  </button>
+</div>
+
+</div>
+</div>
+<script src="tasks.js"></script>
+<script>
+  
+  function deleteTask(id) {
+  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+  tasks = tasks.filter(task => task.id !== id);
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  loadTasks();
+}
+
+    function editTask(id) {
+  localStorage.setItem("editTaskId", id);
+  window.location.href = "edit-task.html";
+}
+
+  
+    function loadTasks() {
+  const container = document.querySelector(".task-container");
+  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+  container.innerHTML = "";
+
+  if (tasks.length === 0) {
+    container.innerHTML = `
+      <p class="text-center text-gray-400 pt-10">No Tasks Available</p>
+    `;
+    return;
+  }
+
+  tasks.forEach(task => {
+    container.innerHTML += `
+     <p>${task.id}</p>
+      <div class="flex items-center gap-4 justify-between rounded-lg bg-white dark:bg-[#1b1f27] p-4 shadow-sm">
+        
+        <div class="flex-1">
+          <p class="font-medium text-black dark:text-white">${task.title}</p>
+          <p class="text-sm text-gray-500 dark:text-gray-400">Due: ${task.dueDate || "Not set"}</p>
+        </div>
+
+        <div class="flex gap-3">
+          <button onclick="editTask(${task.id})" class="text-blue-500">Edit</button>
+          <button onclick="deleteTask(${task.id})" class="text-red-500">Delete</button>
+        </div>
+
+      </div>
+    `;
+  });
+}
+
+
+  loadTasks();
+</script>
+
+</body></html>

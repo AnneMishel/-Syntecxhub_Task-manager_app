@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Task</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 min-h-screen flex items-center justify-center p-4">
+
+  <div class="bg-white w-full max-w-md p-6 rounded-xl shadow-lg">
+    <h1 class="text-2xl font-bold text-center mb-4">Edit Task</h1>
+
+```
+<div>
+  <label class="font-medium">Task Title</label>
+  <input id="taskTitle" type="text" 
+    class="w-full border p-2 rounded mt-2 mb-4" />
+</div>
+
+<div>
+  <label class="font-medium">Due Date</label>
+  <input id="taskDate" type="date" 
+    class="w-full border p-2 rounded mt-2 mb-6" />
+</div>
+
+<button onclick="saveTask()"
+  class="w-full bg-blue-600 text-white py-2 rounded font-semibold">
+  Save
+</button>
+
+<button onclick="window.location.href='index.html'"
+  class="w-full bg-gray-400 text-black py-2 rounded mt-2 font-semibold">
+  Cancel
+</button>
+```
+
+  </div>
+
+  <script>
+    const taskId = localStorage.getItem("editTaskId");
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    const task = tasks.find(t => t.id == taskId);
+
+    document.getElementById("taskTitle").value = task.title;
+    document.getElementById("taskDate").value = task.dueDate || "";
+
+    function saveTask() {
+      task.title = document.getElementById("taskTitle").value;
+      task.dueDate = document.getElementById("taskDate").value;
+
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+      window.location.href = "index.html";
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Task Details</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24
+      }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#135bec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark overflow-x-hidden">
+<!-- TopAppBar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<div id="status-chip" class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#F5A623]/20 px-4">
+  <p id="due-date" class="text-zinc-900 dark:text-zinc-100 text-base font-medium leading-normal flex-1 truncate">October 26, 2023</p>
+  <p id="status-text" class="text-[#F5A623] text-sm font-medium leading-normal">In Progress</p>
+</div>
+
+<h2 class="text-zinc-900 dark:text-zinc-100 text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Task Details</h2>
+<div class="flex w-12 items-center justify-end">
+<!-- Placeholder for potential actions like 'more' -->
+</div>
+</div>
+<div class="flex flex-col flex-1 px-4 pt-4 pb-8">
+<!-- Chips for Status -->
+<div class="flex gap-3 pb-3 flex-wrap">
+<div class="flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#F5A623]/20 px-4">
+<p class="text-[#F5A623] text-sm font-medium leading-normal">In Progress</p>
+</div>
+</div>
+<!-- HeadlineText for Task Title -->
+<h1 class="text-zinc-900 dark:text-zinc-100 tracking-light text-[32px] font-bold leading-tight text-left pb-6 pt-2">Design Final Mockups</h1>
+<!-- ListItem for Due Date -->
+<div class="flex items-center gap-4 min-h-14 justify-between">
+<div class="flex items-center gap-4">
+<div class="text-zinc-700 dark:text-zinc-300 flex items-center justify-center rounded-lg bg-zinc-200 dark:bg-zinc-800 shrink-0 size-12">
+<span class="material-symbols-outlined" style="font-size: 24px;">calendar_today</span>
+</div>
+<div>
+<p class="text-zinc-500 dark:text-zinc-400 text-sm font-normal leading-normal">Due Date</p>
+<p class="text-zinc-900 dark:text-zinc-100 text-base font-medium leading-normal flex-1 truncate">October 26, 2023</p>
+</div>
+</div>
+</div>
+<!-- TitleText for Description -->
+<h2 class="text-zinc-900 dark:text-zinc-100 text-lg font-bold leading-tight tracking-[-0.015em] text-left pb-2 pt-8">Description</h2>
+<p class="text-zinc-600 dark:text-zinc-400 text-base font-normal leading-relaxed">Finalize all the mockups for the new mobile application. This includes the home screen, user profile, settings page, and the task creation flow. Ensure all assets are ready for handoff to the development team.</p>
+<!-- Spacer to push buttons to the bottom -->
+<div class="flex-grow"></div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-4 mt-12">
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 bg-primary text-white gap-2 text-base font-bold leading-normal tracking-[0.015em]">
+<span class="material-symbols-outlined" style="font-size: 20px;">edit</span>
+<span>Edit Task</span>
+</button>
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 bg-transparent text-red-500 gap-2 text-base font-bold leading-normal tracking-[0.015em]">
+<span class="material-symbols-outlined" style="font-size: 20px;">delete</span>
+<span>Delete Task</span>
+</button>
+</div>
+</div>
+</div>
+<script src="task-detail.js"></script>
+<button id="logout" class="text-sm text-red-500">Logout</button>
+
+
+</body></html>
